@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import evoCss from "../evo/evo.css?url";
 import evoBody from "../evo/evo-body.html?raw";
 import { initEvo } from "../evo/evo-script";
+import { sendQuote } from "../evo/quote.functions";
 
 const TITLE = "EVO broker — nepriklausomas draudimo brokeris";
 const DESC =
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useEffect(() => {
-    initEvo();
+    initEvo(sendQuote);
   }, []);
   return <div dangerouslySetInnerHTML={{ __html: evoBody }} />;
 }

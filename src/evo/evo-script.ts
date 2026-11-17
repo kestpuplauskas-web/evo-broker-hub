@@ -1,6 +1,6 @@
 // Original site behaviour (tabs, form, menu, logo fit)
 // @ts-nocheck
-export function initEvo(){
+export function initEvo(sendQuote){
 
 (function(){
   var SERVICES = {
@@ -79,12 +79,43 @@ export function initEvo(){
 
   var form = document.getElementById("pasiulymas");
   var done = document.getElementById("form-done");
-  form.addEventListener("submit", function(e){
+  var requestId;
+  var sending = false;
+  form.addEventListener("input", function(){ requestId = undefined; });
+  form.addEventListener("submit", async function(e){
     e.preventDefault();
+    if(sending) return;
     if(!form.checkValidity()){ form.reportValidity(); return; }
     var name = document.getElementById("f-name").value.trim().split(/\s+/)[0] || "";
+    var button = form.querySelector('button[type="submit"]');
+    sending = true;
+    button.disabled = true;
+    button.textContent = "Siunčiama…";
+    form.setAttribute("aria-busy", "true");
     done.hidden = false;
-    done.innerHTML = '<strong>Ačiū' + (name ? ', ' + esc(name) : '') + '!</strong>Tai peržiūros versija, todėl užklausa dar niekur neišsiųsta. Kol forma nesujungta su el. paštu, rašykite info@evobroker.lt.';
+    done.textContent = "Siunčiame jūsų užklausą…";
+    try {
+      requestId = requestId || crypto.randomUUID();
+      await sendQuote({ data: {
+        name: document.getElementById("f-name").value,
+        phone: document.getElementById("f-phone").value,
+        email: document.getElementById("f-email").value,
+        type: select.value,
+        note: document.getElementById("f-note").value,
+        consent: document.getElementById("f-consent").checked,
+        requestId: requestId
+      }});
+      done.textContent = "Ačiū" + (name ? ", " + name : "") + "! Užklausa išsiųsta į info@evobroker.lt. Su jumis susisieks brokeris.";
+      form.reset();
+      requestId = undefined;
+    } catch(error) {
+      done.textContent = "Užklausos išsiųsti nepavyko. Jūsų duomenys išsaugoti formoje — bandykite dar kartą arba skambinkite +370 692 49602. " + (error instanceof Error ? error.message : "");
+    } finally {
+      sending = false;
+      button.disabled = false;
+      button.textContent = "Siųsti užklausą";
+      form.removeAttribute("aria-busy");
+    }
   });
 
   var nav = document.getElementById("nav");

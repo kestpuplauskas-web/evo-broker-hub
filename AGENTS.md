@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - The EVO broker site lives in src/evo (original CSS, body HTML, script) rendered by the index route; edit content there, keeping it framework-free so it matches the source design.
+- Quote forms call a dedicated validated server function with a fixed recipient and server-only Resend credentials; this prevents browser exposure and arbitrary email sending.
