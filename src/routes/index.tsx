@@ -1,23 +1,40 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import evoCss from "../evo/evo.css?url";
+import evoBody from "../evo/evo-body.html?raw";
+import { initEvo } from "../evo/evo-script";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "EVO broker — nepriklausomas draudimo brokeris";
+const DESC =
+  "EVO broker: nepriklausomas draudimo brokeris. Palyginame draudikų pasiūlymus verslui ir privatiems, sutvarkome sutartį ir padedame įvykus žalai.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESC },
+      { name: "theme-color", content: "#F5F2EB" },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Saira:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Montserrat:wght@700&display=swap",
+      },
+      { rel: "stylesheet", href: evoCss },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  useEffect(() => {
+    initEvo();
+  }, []);
+  return <div dangerouslySetInnerHTML={{ __html: evoBody }} />;
 }

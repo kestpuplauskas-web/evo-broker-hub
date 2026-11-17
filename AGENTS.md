@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- The EVO broker site lives in src/evo (original CSS, body HTML, script) rendered by the index route; edit content there, keeping it framework-free so it matches the source design.
