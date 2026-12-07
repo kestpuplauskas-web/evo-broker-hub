@@ -5,9 +5,28 @@ import evoBody from "../evo/evo-body.html?raw";
 import { initEvo } from "../evo/evo-script";
 import { sendQuote } from "../evo/quote.functions";
 
-const TITLE = "EVO broker — nepriklausomas draudimo brokeris";
+const TITLE = "EVO broker — draudimo brokeris verslui Klaipėdoje | Statybų laidavimai ir autoparkai";
 const DESC =
-  "EVO broker: nepriklausomas draudimo brokeris. Palyginame draudikų pasiūlymus verslui ir privatiems, sutvarkome sutartį ir padedame įvykus žalai.";
+  "UADBB „EVO broker“ — nepriklausomas draudimo brokeris. Statybų garantijos, laidavimo raštai, krovinių ir autoparkų draudimas verslui. Liepų g. 83, Klaipėda.";
+
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "InsuranceAgency",
+  name: "UADBB „EVO broker“",
+  url: "https://evobroker.lt/",
+  telephone: "+37069249602",
+  email: "info@evobroker.lt",
+  taxID: "307791374",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Liepų g. 83",
+    addressLocality: "Klaipėda",
+    addressCountry: "LT",
+  },
+  areaServed: "LT",
+  openingHours: "Mo-Fr 08:00-17:00",
+  slogan: "Daugiau nei draudimo polisas",
+};
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -19,6 +38,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://evobroker.lt/" },
+      { property: "og:locale", content: "lt_LT" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -29,7 +50,9 @@ export const Route = createFileRoute("/")({
         href: "https://fonts.googleapis.com/css2?family=Saira:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Montserrat:wght@700&display=swap",
       },
       { rel: "stylesheet", href: evoCss },
+      { rel: "canonical", href: "https://evobroker.lt/" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(JSON_LD) }],
   }),
   component: Index,
 });

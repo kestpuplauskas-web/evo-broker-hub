@@ -3,15 +3,29 @@
 export function initEvo(sendQuote){
 
 (function(){
+  var dlg = document.getElementById("legal-dialog");
+  if(!dlg) return;
+  document.querySelectorAll(".legal-link").forEach(function(b){
+    b.addEventListener("click", function(){
+      dlg.querySelectorAll("[data-legal-panel]").forEach(function(p){ p.hidden = p.getAttribute("data-legal-panel") !== b.getAttribute("data-legal"); });
+      dlg.showModal();
+    });
+  });
+  document.getElementById("legal-close").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
+})();
+
+(function(){
   var SERVICES = {
     verslui: [
-      ["Transportas ir logistika","Krovinių, vežėjo civilinės atsakomybės (CMR) ir transporto priemonių parko draudimas."],
-      ["Statyba ir nekilnojamasis turtas","Statybos darbų, pastatų, projektuotojų ir rangovų atsakomybės draudimas."],
+      ["Statybų laidavimo raštai ir garantijos","Konkurso, avanso, sutarties įvykdymo ir garantinio laikotarpio laidavimai rangovams."],
+      ["Statybos visų rizikų (CAR) draudimas","Statybos darbų, pastatų, projektuotojų ir rangovų atsakomybės draudimas."],
+      ["Autoparkų ir krovinių draudimas","Autoparkų (5–50 TP) KASKO ir TPVCA, krovinių bei vežėjo atsakomybės (CMR) draudimas."],
       ["Gamyba, prekyba ir paslaugos","Turto, įrangos, verslo nutrūkimo ir bendroji civilinė atsakomybė."],
       ["Žemės ūkis ir miškininkystė","Technikos, ūkio pastatų, pasėlių ir gyvulių draudimas."],
-      ["Darbuotojų draudimas","Sveikatos, nelaimingų atsitikimų ir gyvybės draudimas kaip darbuotojų motyvacijos priemonė."],
+      ["Darbuotojų draudimas","Sveikatos ir nelaimingų atsitikimų draudimas kaip darbuotojų motyvacijos priemonė."],
       ["Vadovų civilinė atsakomybė (D&O)","Apsauga vadovams ir valdybos nariams nuo asmeninės atsakomybės."],
-      ["Kreditų ir garantijų draudimas","Prekybos kreditų rizikos ir laidavimo raštų sprendimai."],
+      ["Kreditų draudimas","Prekybos kreditų rizikos draudimas."],
       ["Įmonės rizikų valdymas","Rizikų įvertinimas ir draudimo programos pritaikymas jūsų veiklai."]
     ],
     privatiems: [
@@ -21,8 +35,7 @@ export function initEvo(sendQuote){
       ["Kelionių draudimas","Medicininės išlaidos, bagažas ir kelionės atšaukimas visame pasaulyje."],
       ["Nelaimingų atsitikimų draudimas","Išmoka įvykus traumai darbe, namuose ar laisvalaikiu."],
       ["Asmens civilinė atsakomybė","Apsauga, jei netyčia padarysite žalos kitam žmogui ar jo turtui."],
-      ["Sveikatos draudimas","Papildoma sveikatos priežiūra ir tarptautinis sveikatos draudimas."],
-      ["Gyvybės draudimas","Finansinė apsauga artimiesiems ir kaupimas ateičiai."]
+      ["Sveikatos draudimas","Papildoma sveikatos priežiūra ir tarptautinis sveikatos draudimas."]
     ]
   };
 
@@ -35,7 +48,7 @@ export function initEvo(sendQuote){
   function render(key){
     grid.innerHTML = SERVICES[key].map(function(s){
       return '<article class="svc"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p>'
-        + '<button class="svc-cta" type="button" data-v="'+esc(s[0])+'">Gauti pasiūlymą</button></article>';
+        + '<button class="svc-cta" type="button" data-v="'+esc(s[0])+'">Registruoti poreikį</button></article>';
     }).join("");
     tabs.forEach(function(t){
       var on = t.getAttribute("data-tab") === key;
