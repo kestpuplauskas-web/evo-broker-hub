@@ -10,6 +10,7 @@ const DESC =
   "EVO broker: nepriklausomas draudimo brokeris. Palyginame draudikų pasiūlymus verslui ir privatiems, sutvarkome sutartį ir padedame įvykus žalai.";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: TITLE },
